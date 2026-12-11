@@ -13,4 +13,338 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  color: var(--text-color, #000);
+  font-family: var(--main-font, 'Inter'), sans-serif;
+  font-variation-settings: 'wght' var(--main-font-weight, 400);
+  background-color: var(--bg-color, #fff);
+  background-image: var(--bg-gradient);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.content-width {
+  inline-size: var(--content-width);
+  margin-inline: auto;
+  background-color: var(--bg-color, #fff);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 0.8rem + 0.85vw, 1.25rem);
+  margin-block: 100px;
+  border: 2px solid var(--accent-color, #000);
+  padding-block: clamp(7.5rem, 7rem + 2.1vw, 8rem);
+  font-family: var(--accent-font, 'PressStart2P'), fantasy;
+  text-transform: uppercase;
+}
+
+.header__logo {
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.header__title {
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.card {
+  font-size: 18px;
+}
+
+.card__title {
+  border: 2px solid var(--accent-color, #000);
+  border-block-end: none;
+  padding-inline: 10px;
+  padding-block: 5px;
+  font-size: inherit;
+  font-weight: normal;
+  line-height: 1.21;
+  font-variation-settings: 'wght' var(--title-font-weight, 700);
+}
+
+.card__image-wrapper {
+  position: relative;
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  outline: 2px solid var(--accent-color, #000);
+  outline-offset: -2px;
+}
+
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  opacity: 0.5;
+  color: var(--text-color, #000);
+  font-family: var(--accent-font, 'PressStart2P'), fantasy;
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+  mix-blend-mode: hard-light;
+  text-shadow:
+    -1px 0 var(--label-stroke-color),
+    0 1px var(--label-stroke-color),
+    1px 0 var(--label-stroke-color),
+    0 -1px var(--label-stroke-color);
+}
+
+@supports ((text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff)) {
+  .card__label {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--label-stroke-color);
+    text-stroke: 1px var(--label-stroke-color);
+  }
+}
+
+.card__content {
+  border: 2px solid var(--accent-color, #000);
+  border-block-start: none;
+  padding: 25px;
+}
+
+.card__text {
+  line-height: 1.17;
+  font-variation-settings: 'wght' var(--main-font-weight, 400);
+}
+
+.card__text:not(:last-of-type) {
+  margin-block-end: 27px;
+}
+
+.card__buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-block-start: 25px;
+}
+
+.card__icon-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  block-size: 38px;
+  padding: 0;
+  border: 2px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color, #000);
+}
+
+.like-icon {
+  display: block;
+}
+
+.button {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--accent-color, #000);
+  background-color: var(--bg-color, #fff);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color, #000);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--accent-color, #000);
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color, #fff);
+  font-family: var(--accent-font, 'PressStart2P'), fantasy;
+  font-size: 14px;
+  line-height: 1;
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  inline-size: 130px;
+  block-size: 38px;
+}
+
+.footer {
+  margin-block: 50px 100px;
+}
+
+.save-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  inline-size: 339px;
+  block-size: 55px;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.floppy {
+  position: relative;
+  z-index: 1;
+  display: block;
+  inline-size: 21px;
+  block-size: 21px;
+  color: var(--button-text-color, #fff);
+  mix-blend-mode: difference;
+}
+
+.dialog {
+  display: none;
+  border: 2px solid var(--accent-color, #000);
+  padding: 30px;
+  color: var(--text-color, #000);
+  background-color: var(--bg-color, #fff);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  inline-size: min(354px, 90vw);
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.dialog__content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dialog__icon {
+  flex-shrink: 0;
+  display: block;
+  inline-size: 39px;
+  block-size: 39px;
+  color: var(--accent-color, #000);
+}
+
+.dialog__text {
+  max-inline-size: 234px;
+  font-family: var(--accent-font, 'PressStart2P'), fantasy;
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.dialog__form {
+  inline-size: 100%;
+}
+
+.dialog__button {
+  inline-size: 100%;
+  block-size: 38px;
+}
+
+.filter-saturate {
+  filter: saturate(1.4);
+}
+
+.filter-brightness {
+  filter: brightness(0.85);
+}
+
+.filter-contrast {
+  filter: contrast(1.2);
+}
+
+.filter-sepia {
+  filter: sepia(0.45);
+}
+
+.filter-grayscale {
+  filter: grayscale(0.7);
+}
+
+.filter-hue {
+  filter: hue-rotate(25deg);
+}
+
+.filter-multi {
+  filter: contrast(1.15) saturate(1.3) brightness(0.95);
+}
+
+.filter-blur {
+  filter: blur(0.4px);
+}
+
+@media (width <= 375px) {
+  .content-width {
+    inline-size: 100%;
+  }
+
+  .header {
+    gap: 16px;
+    padding-block: 120px;
+  }
+
+  .header__logo {
+    font-size: 2.5rem;
+  }
+
+  .card__label {
+    inset-block-start: 25px;
+    inset-inline-end: 13px;
+  }
+
+  .save-button {
+    flex-direction: column;
+    inline-size: 310px;
+    block-size: 84px;
+    gap: 8px;
+  }
+
+  .floppy {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .dialog {
+    padding-inline: 40px;
+  }
 }
